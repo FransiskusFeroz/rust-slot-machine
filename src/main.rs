@@ -48,6 +48,11 @@ fn manage_tokens() {
                 let amount: u32 = amount_str.parse().unwrap_or(0);
                 set_tokens(tokens + amount);
             },
+            "withdraw" => {
+                let amount_str: String = input!("enter amount...");
+                let amount: u32 = amount_str.parse().unwrap_or(0);
+                set_tokens(tokens - amount);
+            },
             "back" => return,
             _ => continue,
         }
